@@ -9,8 +9,8 @@
     },
     "routes": [
         {
-            "src": "/api/Proses/(.*)\\.php",
-            "dest": "/api/Proses/$1.php"
+            "src": "Proses/(.*)\\.php",
+            "dest": "Proses/$1.php"
         },
         {
             "src": "/api/(.*)\\.php",
