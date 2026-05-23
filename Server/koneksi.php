@@ -1,12 +1,27 @@
 <?php
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "sembakoku";
+$host = 'gateway01.ap-southeast-1.prod.alicloud.tidbcloud.com'; 
+$port = 4000; 
+$user = '4V8VSYyX9oHGkdj.root';
+$pass = 'jKgo691yYWKXnM8o'; 
+$db   = 'sembakoku';
 
-$koneksi = mysqli_connect($host, $user, $pass, $db);
+$koneksi = mysqli_init();
 
-if (!$koneksi) {
-    die("Koneksi database gagal: " . mysqli_connect_error());
+$ca_path = '/etc/ssl/certs/ca-certificates.crt';
+mysqli_ssl_set($koneksi, NULL, NULL, $ca_path, NULL, NULL);
+
+$real_connect = mysqli_real_connect(
+    $koneksi, 
+    $host, 
+    $user, 
+    $pass, 
+    $db, 
+    $port, 
+    NULL, 
+    MYSQLI_CLIENT_SSL
+);
+
+if (!$real_connect) {
+    die("Koneksi gagal: " . mysqli_connect_error());
 }
 ?>
